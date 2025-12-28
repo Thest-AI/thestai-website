@@ -1,0 +1,549 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Section from '../components/Section.astro';
+import GradientText from '../components/GradientText.astro';
+
+const stats = [
+  { number: '3', label: 'Weeks', sublabel: 'Not 6 months' },
+  { number: '1/10', label: 'The Cost', sublabel: 'Of enterprise consultants' },
+  { number: '100%', label: 'Open-Source', sublabel: 'No vendor lock-in' },
+  { number: '21', label: 'Days', sublabel: 'To production' },
+];
+
+const sprintSteps = [
+  {
+    week: 'Week 1',
+    title: 'Discovery & Design',
+    items: ['Requirements gathering', 'Architecture planning', 'Technology selection', 'Project roadmap'],
+    icon: '🎯',
+  },
+  {
+    week: 'Week 2',
+    title: 'Build & Integrate',
+    items: ['AI model development', 'System integration', 'Custom features', 'Testing & refinement'],
+    icon: '⚙️',
+  },
+  {
+    week: 'Week 3',
+    title: 'Deploy & Train',
+    items: ['Production deployment', 'Team training', 'Documentation delivery', 'Live & generating ROI'],
+    icon: '🚀',
+  },
+];
+
+const useCases = [
+  {
+    title: 'RAG-as-a-Service',
+    problem: 'Companies want ChatGPT for their data but can\'t build it',
+    edge: '3-week implementation vs 6-month enterprise cycles',
+    pricing: '$5-15K/month',
+    icon: '📚',
+  },
+  {
+    title: 'AI Customer Support',
+    problem: 'Support costs eating 15-30% of revenue',
+    edge: 'Open-source alternative to $3K/month tools',
+    pricing: '$2-5K/month',
+    icon: '💬',
+  },
+  {
+    title: 'Document Intelligence',
+    problem: '60% of business data trapped in PDFs',
+    edge: 'RAG + OCR + automation in one solution',
+    pricing: '$3-8K/month',
+    icon: '📄',
+  },
+  {
+    title: 'AI Sales Assistant',
+    problem: 'SDRs cost $60K/year with 20% success rate',
+    edge: 'Custom AI SDR in 3 weeks',
+    pricing: '$3-6K/month',
+    icon: '📈',
+  },
+];
+
+const caseStudies = [
+  {
+    title: 'FinTech Startup Deployed RAG System in 19 Days',
+    company: 'Series B Financial Services',
+    challenge: 'Customer support drowning in document queries',
+    timeline: '19 days',
+    results: ['70% reduction in support tickets', '3-minute average response time', '$15K/month support cost savings'],
+    category: 'RAG Implementation',
+  },
+  {
+    title: 'Healthcare Provider Automated Documentation',
+    company: 'Regional Medical Practice',
+    challenge: 'Doctors spending 2 hours on paperwork per patient hour',
+    timeline: '21 days',
+    results: ['60% reduction in paperwork time', 'HIPAA-compliant deployment', '12 hours/week saved per doctor'],
+    category: 'Document Automation',
+  },
+  {
+    title: 'E-commerce Platform Personalization Engine',
+    company: 'Mid-Market Retailer',
+    challenge: '70% cart abandonment with generic recommendations',
+    timeline: '18 days',
+    results: ['45% increase in conversion rate', '32% higher average order value', '$180K additional monthly revenue'],
+    category: 'Machine Learning',
+  },
+];
+
+const testimonial = {
+  quote: "We were quoted $500K and 6 months by enterprise consultants. Thest AI delivered in 3 weeks for $25K. The solution actually works in production, not another POC gathering dust.",
+  author: "Michael Chen",
+  role: "CTO, TechScale Solutions",
+  company: "Series B SaaS Company",
+};
+---
+
+<BaseLayout
+  title="3-Week AI Sprint | Production-Ready AI in 21 Days | Thest AI"
+  description="We deploy production-ready AI solutions in 3 weeks for 1/10th the cost of enterprise consultants. No POCs. No 6-month cycles. Just shipping products."
+>
+  <!-- Hero Section -->
+  <Section class="min-h-screen flex items-center relative overflow-hidden bg-gradient-to-b from-primary-900 via-primary-800 to-primary-900">
+    <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accent-500 rounded-full filter blur-3xl opacity-10"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary-400 rounded-full filter blur-3xl opacity-10"></div>
+
+    <div class="relative z-10 text-center">
+      <!-- Anti-Pattern Badge -->
+      <div class="inline-block mb-6 px-4 py-2 bg-accent-500 bg-opacity-20 border border-accent-500 rounded-full">
+        <span class="text-accent-500 font-semibold text-sm">⚡ No POCs. No 6-Month Cycles. Just Shipping Products.</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-8xl font-heading font-bold mb-6 leading-tight">
+        Production-Ready AI<br />
+        in <GradientText as="span" class="text-6xl sm:text-7xl lg:text-9xl">3 Weeks</GradientText>
+      </h1>
+
+      <p class="text-xl sm:text-2xl text-gray-300 mb-4 max-w-4xl mx-auto leading-relaxed">
+        We deploy production-ready AI solutions in <span class="text-white font-bold">3 weeks</span> for <span class="text-white font-bold">1/10th the cost</span> of enterprise consultants, using only <span class="text-white font-bold">open-source models</span>.
+      </p>
+
+      <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
+        While your competitors are stuck in 6-month implementation cycles, you'll be live and generating ROI.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+        <Button href="/contact" size="lg" class="text-lg px-8">
+          Book Your 3-Week Sprint →
+        </Button>
+        <Button href="/ai-readiness-quiz" variant="outline" size="lg" class="text-lg px-8">
+          Take AI Readiness Quiz
+        </Button>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto mt-16">
+        {stats.map((stat) => (
+          <div class="bg-primary-800 bg-opacity-50 backdrop-blur border border-primary-700 rounded-lg p-6">
+            <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">{stat.number}</div>
+            <div class="text-white font-semibold text-lg">{stat.label}</div>
+            <div class="text-gray-400 text-sm">{stat.sublabel}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- Problem-Solution Section -->
+  <Section class="bg-primary-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-6">
+          <GradientText>Enterprise AI is Broken</GradientText>
+        </h2>
+        <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+          73% of AI POCs never make it to production. Companies waste billions on failed implementations.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <!-- The Old Way -->
+        <Card variant="default" class="border-2 border-red-900 bg-red-950 bg-opacity-30">
+          <div class="text-3xl mb-4">❌</div>
+          <h3 class="text-2xl font-bold mb-4 text-red-400">Traditional Enterprise Consultants</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span><strong>6-12 months</strong> implementation cycles</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span><strong>$500K+</strong> enterprise price tags</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span><strong>Endless POCs</strong> that never ship</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span><strong>Vendor lock-in</strong> with OpenAI dependencies</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span><strong>$10K+/month</strong> in unpredictable API costs</span>
+            </li>
+          </ul>
+        </Card>
+
+        <!-- The New Way -->
+        <Card variant="gradient" class="border-2 border-accent-500">
+          <div class="text-3xl mb-4">✅</div>
+          <h3 class="text-2xl font-bold mb-4">The Thest AI 3-Week Sprint</h3>
+          <ul class="space-y-3 text-gray-100">
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span><strong>21 days</strong> from kickoff to production</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span><strong>$25K-$75K</strong> fixed pricing (1/10th the cost)</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span><strong>Working solution or refund</strong> guarantee</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span><strong>100% open-source</strong> models you own</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span><strong>Predictable costs</strong> with no token surprises</span>
+            </li>
+          </ul>
+        </Card>
+      </div>
+
+      <div class="text-center">
+        <Button href="/pricing" size="lg">
+          See Transparent Pricing →
+        </Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3-Week Sprint Methodology -->
+  <Section class="bg-primary-800">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>How The 3-Week Sprint Works</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        A proven methodology that ships production-ready AI solutions in exactly 21 days
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 mb-12">
+      {sprintSteps.map((step, index) => (
+        <Card variant="hover" class="relative">
+          <div class="absolute -top-4 -left-4 w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
+            {index + 1}
+          </div>
+          <div class="text-5xl mb-4 text-center">{step.icon}</div>
+          <div class="text-accent-500 font-bold text-sm mb-2 text-center">{step.week}</div>
+          <h3 class="text-2xl font-semibold mb-4 text-center">{step.title}</h3>
+          <ul class="space-y-2">
+            {step.items.map((item) => (
+              <li class="flex items-start text-gray-300">
+                <span class="text-accent-500 mr-2">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ))}
+    </div>
+
+    <div class="bg-primary-900 border border-primary-700 rounded-lg p-8 text-center">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+        <div>
+          <div class="text-4xl mb-2">⚡</div>
+          <div class="text-gray-400">Start within</div>
+          <div class="text-3xl font-bold gradient-text">48 hours</div>
+          <div class="text-gray-400 text-sm">of payment</div>
+        </div>
+        <div class="hidden md:block w-px h-20 bg-primary-700"></div>
+        <div>
+          <div class="text-4xl mb-2">💬</div>
+          <div class="text-gray-400">Your team needed for</div>
+          <div class="text-3xl font-bold gradient-text">3 calls</div>
+          <div class="text-gray-400 text-sm">only</div>
+        </div>
+        <div class="hidden md:block w-px h-20 bg-primary-700"></div>
+        <div>
+          <div class="text-4xl mb-2">🎯</div>
+          <div class="text-gray-400">Hard deadline of</div>
+          <div class="text-3xl font-bold gradient-text">21 days</div>
+          <div class="text-gray-400 text-sm">guaranteed</div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Use Cases / Services -->
+  <Section class="bg-primary-900">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>AI Solutions We Deploy in 3 Weeks</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        From idea to production in 21 days across the most profitable AI use cases
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+      {useCases.map((useCase) => (
+        <Card variant="hover">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">{useCase.icon}</div>
+            <div class="flex-1">
+              <h3 class="text-xl font-semibold mb-2">{useCase.title}</h3>
+              <p class="text-gray-400 text-sm mb-3">
+                <strong>Problem:</strong> {useCase.problem}
+              </p>
+              <p class="text-accent-500 text-sm mb-2">
+                <strong>Your Edge:</strong> {useCase.edge}
+              </p>
+              <div class="inline-block px-3 py-1 bg-primary-700 rounded-full text-sm font-semibold">
+                {useCase.pricing}
+              </div>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+
+    <div class="text-center">
+      <Button href="/services" variant="secondary" size="lg">
+        View All 12 AI Solutions →
+      </Button>
+    </div>
+  </Section>
+
+  <!-- Pricing Preview -->
+  <Section class="bg-gradient-to-br from-primary-800 to-primary-900">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>Transparent Pricing. No Surprises.</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        Fixed-price 3-week sprints. Choose your tier based on project scope.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-12">
+      <!-- Starter -->
+      <Card variant="default" class="border border-primary-700">
+        <div class="text-center mb-6">
+          <h3 class="text-2xl font-bold mb-2">Starter Sprint</h3>
+          <div class="text-5xl font-bold gradient-text mb-2">$25K</div>
+          <p class="text-gray-400">Single use case</p>
+        </div>
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-start text-gray-300">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>3-week implementation</span>
+          </li>
+          <li class="flex items-start text-gray-300">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>6 months maintenance</span>
+          </li>
+          <li class="flex items-start text-gray-300">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>Custom AI agent</span>
+          </li>
+          <li class="flex items-start text-gray-300">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>Full documentation</span>
+          </li>
+        </ul>
+        <Button href="/pricing" variant="outline" class="w-full">
+          Learn More
+        </Button>
+      </Card>
+
+      <!-- Growth (Popular) -->
+      <Card variant="gradient" class="border-2 border-accent-500 relative">
+        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-accent-500 rounded-full text-sm font-bold">
+          MOST POPULAR
+        </div>
+        <div class="text-center mb-6">
+          <h3 class="text-2xl font-bold mb-2">Growth Sprint</h3>
+          <div class="text-5xl font-bold gradient-text mb-2">$45K</div>
+          <p class="text-gray-300">3 use cases</p>
+        </div>
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-start">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>Everything in Starter</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>3 parallel use cases</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>Priority support channel</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>Quarterly optimization</span>
+          </li>
+        </ul>
+        <Button href="/contact" class="w-full">
+          Book This Sprint
+        </Button>
+      </Card>
+
+      <!-- Scale -->
+      <Card variant="default" class="border border-primary-700">
+        <div class="text-center mb-6">
+          <h3 class="text-2xl font-bold mb-2">Scale Sprint</h3>
+          <div class="text-5xl font-bold gradient-text mb-2">$75K</div>
+          <p class="text-gray-400">Unlimited for 3 months</p>
+        </div>
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-start text-gray-300">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>Everything in Growth</span>
+          </li>
+          <li class="flex items-start text-gray-300">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>Unlimited use cases</span>
+          </li>
+          <li class="flex items-start text-gray-300">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>Dedicated AI engineer</span>
+          </li>
+          <li class="flex items-start text-gray-300">
+            <span class="text-accent-500 mr-2">✓</span>
+            <span>Multi-department rollout</span>
+          </li>
+        </ul>
+        <Button href="/pricing" variant="outline" class="w-full">
+          Learn More
+        </Button>
+      </Card>
+    </div>
+
+    <div class="text-center bg-primary-900 border border-accent-500 rounded-lg p-6 max-w-3xl mx-auto">
+      <div class="text-2xl mb-2">🛡️ <strong>100% Money-Back Guarantee</strong></div>
+      <p class="text-gray-300">
+        If we don't deliver a working solution in 21 days, you get a full refund. No questions asked.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Case Studies -->
+  <Section class="bg-primary-900">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>From Idea to Production in 21 Days</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        Real implementations. Real timelines. Real results.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      {caseStudies.map((study) => (
+        <Card variant="hover">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-accent-500 bg-opacity-20 text-accent-500">
+              {study.category}
+            </span>
+            <span class="text-accent-500 font-bold text-sm">⚡ {study.timeline}</span>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">{study.title}</h3>
+          <p class="text-gray-400 text-sm mb-3">{study.company}</p>
+          <p class="text-gray-300 mb-4">
+            <strong>Challenge:</strong> {study.challenge}
+          </p>
+          <div class="space-y-2">
+            <p class="text-sm font-semibold text-gray-300">Results:</p>
+            <ul class="space-y-1">
+              {study.results.map((result) => (
+                <li class="flex items-start text-sm text-gray-400">
+                  <span class="text-accent-500 mr-2">✓</span>
+                  <span>{result}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Card>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <Button href="/case-studies" variant="secondary" size="lg">
+        View All Success Stories →
+      </Button>
+    </div>
+  </Section>
+
+  <!-- Testimonial -->
+  <Section class="bg-primary-800">
+    <div class="max-w-4xl mx-auto">
+      <Card variant="gradient" class="text-center">
+        <div class="text-6xl mb-6">💬</div>
+        <blockquote class="text-2xl sm:text-3xl font-heading font-semibold mb-6 leading-relaxed">
+          "{testimonial.quote}"
+        </blockquote>
+        <div class="flex items-center justify-center gap-4">
+          <div class="text-5xl">👤</div>
+          <div class="text-left">
+            <p class="text-white font-semibold text-lg">{testimonial.author}</p>
+            <p class="text-gray-400 text-sm">{testimonial.role}</p>
+            <p class="text-gray-500 text-sm">{testimonial.company}</p>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- AI Readiness Quiz CTA -->
+  <Section class="bg-primary-900">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="text-6xl mb-6">🎯</div>
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-6">
+        <GradientText>Is Your Business Ready for AI?</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 mb-8">
+        Take our 2-minute AI Readiness Quiz and get a custom implementation roadmap for your business
+      </p>
+      <Button href="/ai-readiness-quiz" size="lg" class="text-lg px-8">
+        Take the Free Quiz →
+      </Button>
+      <p class="text-gray-400 text-sm mt-4">
+        Get instant results + personalized recommendations
+      </p>
+    </div>
+  </Section>
+
+  <!-- Final CTA -->
+  <Section class="bg-gradient-to-r from-primary-400 via-accent-500 to-primary-400 text-center">
+    <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-6">
+      Your Competitor Just Started Their 6-Month AI Project
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto">
+      You can be live and generating ROI in 3 weeks. Book your sprint today.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <Button href="/contact" variant="secondary" size="lg" class="bg-white text-primary-800 hover:bg-gray-100 text-lg px-8">
+        Book Your 3-Week Sprint
+      </Button>
+      <Button href="/pricing" variant="outline" size="lg" class="border-2 border-white text-white hover:bg-white hover:text-primary-800 text-lg px-8">
+        View Pricing
+      </Button>
+    </div>
+    <p class="text-sm mt-6 opacity-90">
+      ⚡ Start within 48 hours of payment • 💯 Working solution or full refund
+    </p>
+  </Section>
+</BaseLayout>

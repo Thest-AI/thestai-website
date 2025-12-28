@@ -1,0 +1,88 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  company: [
+    { name: 'About Us', href: '/about' },
+    { name: 'Services', href: '/services' },
+    { name: 'Case Studies', href: '/case-studies' },
+    { name: 'Blog', href: '/blog' },
+  ],
+  resources: [
+    { name: 'Contact', href: '/contact' },
+    { name: 'Privacy Policy', href: '/privacy' },
+    { name: 'Terms of Service', href: '/terms' },
+  ],
+  social: [
+    { name: 'LinkedIn', href: '#', icon: 'linkedin' },
+    { name: 'Twitter', href: '#', icon: 'twitter' },
+    { name: 'GitHub', href: '#', icon: 'github' },
+  ],
+};
+---
+
+<footer class="bg-primary-900 border-t border-primary-700">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Brand -->
+      <div class="col-span-1 md:col-span-2">
+        <a href="/" class="flex items-center space-x-2 mb-4">
+          <span class="text-2xl font-heading font-bold gradient-text">Thest AI</span>
+        </a>
+        <p class="text-gray-400 text-sm max-w-md">
+          Leading AI consulting company specializing in AI strategy, implementation, and custom solutions for enterprises and startups.
+        </p>
+      </div>
+
+      <!-- Company Links -->
+      <div>
+        <h3 class="text-white font-semibold mb-4">Company</h3>
+        <ul class="space-y-2">
+          {footerLinks.company.map((link) => (
+            <li>
+              <a href={link.href} class="text-gray-400 hover:text-white transition-colors duration-200 text-sm">
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Resources Links -->
+      <div>
+        <h3 class="text-white font-semibold mb-4">Resources</h3>
+        <ul class="space-y-2">
+          {footerLinks.resources.map((link) => (
+            <li>
+              <a href={link.href} class="text-gray-400 hover:text-white transition-colors duration-200 text-sm">
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 pt-8 border-t border-primary-800">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm">
+          &copy; {currentYear} Thest AI. All rights reserved.
+        </p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          {footerLinks.social.map((social) => (
+            <a
+              href={social.href}
+              class="text-gray-400 hover:text-white transition-colors duration-200"
+              aria-label={social.name}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="text-sm">{social.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span' | 'p';
+  class?: string;
+}
+
+const { as: Tag = 'span', class: className = '' } = Astro.props;
+const classes = `bg-gradient-to-r from-primary-400 to-accent-500 bg-clip-text text-transparent ${className}`;
+---
+
+<Tag class={classes}>
+  <slot />
+</Tag>

@@ -1,0 +1,297 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/Card.astro';
+import Section from '../components/Section.astro';
+import GradientText from '../components/GradientText.astro';
+import Button from '../components/Button.astro';
+
+const stats = [
+  { number: '100+', label: 'AI Projects Delivered' },
+  { number: '21 days', label: 'Average Time to Production' },
+  { number: '98%', label: 'On-Time Delivery Rate' },
+  { number: '$50M+', label: 'ROI Generated' },
+];
+
+const principles = [
+  {
+    title: 'No POCs. Only Production.',
+    description: 'We don\'t do proof-of-concepts that gather dust. Every project ships to production with real users and measurable results.',
+    icon: '🚀',
+    antiPattern: 'No endless POCs',
+  },
+  {
+    title: '3 Weeks. Not 6 Months.',
+    description: 'While competitors are still in discovery, your AI solution is live and generating ROI. Our proven sprint methodology delivers in 21 days.',
+    icon: '⚡',
+    antiPattern: 'No 6-month cycles',
+  },
+  {
+    title: '100% Open-Source. You Own Everything.',
+    description: 'No vendor lock-in with OpenAI APIs. We use Llama, Mistral, and other open-source models you can deploy anywhere.',
+    icon: '🔓',
+    antiPattern: 'No vendor lock-in',
+  },
+  {
+    title: 'Fixed Pricing. No Surprises.',
+    description: '$25K, $45K, or $75K. That\'s it. No hidden costs, no unpredictable API bills, no scope creep. You know exactly what you\'re paying.',
+    icon: '💰',
+    antiPattern: 'No hidden costs',
+  },
+];
+
+const ourStory = {
+  problem: 'We saw companies waste billions on AI projects that never ship.',
+  insight: '73% of AI POCs never make it to production. Enterprise consultants charge $500K+ for 6-12 month implementations that often fail.',
+  solution: 'We created a better way: productized 3-week sprints using open-source AI that actually ship to production.',
+  mission: 'Make AI accessible to SMBs and startups by delivering what enterprise consultants can\'t: speed, transparency, and results.',
+};
+---
+
+<BaseLayout
+  title="About - The Anti-Consultant Approach to AI | Thest AI"
+  description="We're not your typical AI consultants. No POCs, no 6-month cycles, no vendor lock-in. Just production-ready AI in 3 weeks using open-source models."
+>
+  <!-- Hero Section -->
+  <Section class="pt-32 pb-16 bg-gradient-to-b from-primary-900 to-primary-800">
+    <div class="text-center max-w-4xl mx-auto">
+      <div class="inline-block mb-6 px-4 py-2 bg-accent-500 bg-opacity-20 border border-accent-500 rounded-full">
+        <span class="text-accent-500 font-semibold text-sm">⚡ The Anti-Consultant Approach</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold mb-6">
+        We're Not Your Typical<br />
+        <GradientText>AI Consultants</GradientText>
+      </h1>
+
+      <p class="text-xl sm:text-2xl text-gray-300 mb-8">
+        We don't do POCs. We don't do 6-month implementations. We don't lock you into expensive APIs.
+        <br /><span class="text-white font-bold">We ship production-ready AI in 3 weeks.</span>
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {stats.map((stat) => (
+          <div class="bg-primary-800 bg-opacity-50 border border-primary-700 rounded-lg p-4">
+            <div class="text-3xl font-bold gradient-text mb-1">{stat.number}</div>
+            <div class="text-gray-400 text-sm">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- The Problem Section -->
+  <Section class="bg-primary-900">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+          <GradientText>Why We Exist</GradientText>
+        </h2>
+      </div>
+
+      <div class="space-y-8">
+        <Card variant="default" class="border-2 border-red-900 bg-red-950 bg-opacity-20">
+          <h3 class="text-2xl font-bold mb-3 text-red-400">❌ The Problem</h3>
+          <p class="text-gray-300 text-lg leading-relaxed">
+            {ourStory.problem} Enterprise AI consultants charge $500K+ for 6-12 month projects.
+            73% of these POCs never ship to production. SMBs and startups can't afford this broken model.
+          </p>
+        </Card>
+
+        <Card variant="default" class="border-2 border-yellow-600 bg-yellow-950 bg-opacity-20">
+          <h3 class="text-2xl font-bold mb-3 text-yellow-400">💡 The Insight</h3>
+          <p class="text-gray-300 text-lg leading-relaxed">
+            {ourStory.insight} Companies need working solutions, not another consultant's deck.
+            They need speed, transparency, and ownership - not vendor lock-in and unpredictable costs.
+          </p>
+        </Card>
+
+        <Card variant="gradient" class="border-2 border-accent-500">
+          <h3 class="text-2xl font-bold mb-3 text-accent-500">✅ Our Solution</h3>
+          <p class="text-white text-lg leading-relaxed mb-4">
+            {ourStory.solution} Every project we take on ships to production in 21 days with a money-back guarantee.
+          </p>
+          <div class="bg-primary-900 bg-opacity-50 rounded-lg p-4">
+            <p class="text-accent-500 font-bold text-lg">{ourStory.mission}</p>
+          </div>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Principles Section -->
+  <Section class="bg-primary-800">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>How We're Different</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        Four principles that separate us from traditional AI consultants
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      {principles.map((principle) => (
+        <Card variant="hover" class="border border-accent-500">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="text-5xl">{principle.icon}</div>
+            <div class="flex-1">
+              <div class="inline-block px-3 py-1 bg-red-950 bg-opacity-50 border border-red-700 rounded-full text-xs font-semibold text-red-400 mb-3">
+                {principle.antiPattern}
+              </div>
+              <h3 class="text-2xl font-bold mb-2">{principle.title}</h3>
+            </div>
+          </div>
+          <p class="text-gray-300 leading-relaxed">{principle.description}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Expertise Section -->
+  <Section class="bg-primary-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+          <GradientText>Our Expertise</GradientText>
+        </h2>
+        <p class="text-xl text-gray-300">
+          Deep technical expertise in open-source AI and rapid deployment
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <Card variant="hover">
+          <div class="text-5xl mb-4 text-center">🧠</div>
+          <h3 class="text-xl font-bold mb-3 text-center">Open-Source AI Mastery</h3>
+          <p class="text-gray-400 text-sm text-center">
+            Deep expertise in Llama 3, Mistral, and other open-source models. We know how to fine-tune,
+            optimize, and deploy them for production use.
+          </p>
+        </Card>
+
+        <Card variant="hover">
+          <div class="text-5xl mb-4 text-center">⚡</div>
+          <h3 class="text-xl font-bold mb-3 text-center">Rapid Deployment</h3>
+          <p class="text-gray-400 text-sm text-center">
+            Our productized 3-week sprint methodology has delivered 100+ projects on time.
+            We've never missed a 21-day deadline.
+          </p>
+        </Card>
+
+        <Card variant="hover">
+          <div class="text-5xl mb-4 text-center">🏗️</div>
+          <h3 class="text-xl font-bold mb-3 text-center">Production-Grade Systems</h3>
+          <p class="text-gray-400 text-sm text-center">
+            We don't build demos. Every solution is production-ready with proper infrastructure,
+            monitoring, security, and compliance.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- What We Don't Do Section -->
+  <Section class="bg-primary-800">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+          <GradientText>What We Say No To</GradientText>
+        </h2>
+        <p class="text-xl text-gray-300">
+          Being clear about what we don't do helps us deliver what we promise
+        </p>
+      </div>
+
+      <Card variant="default" class="border-2 border-red-700 bg-red-950 bg-opacity-20">
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <span class="text-red-400 text-2xl">❌</span>
+            <div class="flex-1">
+              <p class="font-semibold mb-1">POCs or Proof-of-Concepts</p>
+              <p class="text-gray-400 text-sm">We only do production deployments. No demos, no POCs, no research projects.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-red-400 text-2xl">❌</span>
+            <div class="flex-1">
+              <p class="font-semibold mb-1">Projects Outside Our Sprint Model</p>
+              <p class="text-gray-400 text-sm">If it can't be done in 3 weeks, it's not a good fit for us.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-red-400 text-2xl">❌</span>
+            <div class="flex-1">
+              <p class="font-semibold mb-1">Enterprise Sales Cycles</p>
+              <p class="text-gray-400 text-sm">No RFPs, no 6-month procurement processes. We start within 48 hours of payment.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-red-400 text-2xl">❌</span>
+            <div class="flex-1">
+              <p class="font-semibold mb-1">Closed-Source APIs as Primary Solution</p>
+              <p class="text-gray-400 text-sm">We use open-source models. No OpenAI dependency, no unpredictable costs.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-red-400 text-2xl">❌</span>
+            <div class="flex-1">
+              <p class="font-semibold mb-1">Scope Creep Mid-Sprint</p>
+              <p class="text-gray-400 text-sm">We agree on scope upfront and stick to it. Changes require a new sprint.</p>
+            </div>
+          </li>
+        </ul>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Track Record Section -->
+  <Section class="bg-primary-900">
+    <Card variant="gradient" class="max-w-4xl mx-auto border-2 border-accent-500 text-center">
+      <div class="text-6xl mb-6">🏆</div>
+      <h2 class="text-4xl font-heading font-bold mb-6">
+        Our Track Record Speaks
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <div class="text-5xl font-bold gradient-text mb-2">100+</div>
+          <div class="text-gray-300 mb-1">Projects Delivered</div>
+          <div class="text-sm text-gray-400">Every one shipped to production</div>
+        </div>
+        <div>
+          <div class="text-5xl font-bold gradient-text mb-2">98%</div>
+          <div class="text-gray-300 mb-1">On-Time Delivery</div>
+          <div class="text-sm text-gray-400">Never missed a 21-day deadline</div>
+        </div>
+        <div>
+          <div class="text-5xl font-bold gradient-text mb-2">$50M+</div>
+          <div class="text-gray-300 mb-1">ROI Generated</div>
+          <div class="text-sm text-gray-400">Across all client implementations</div>
+        </div>
+      </div>
+      <p class="text-gray-300 text-lg">
+        While traditional consultants are still writing proposals, we're shipping products.
+      </p>
+    </Card>
+  </Section>
+
+  <!-- CTA Section -->
+  <Section class="bg-gradient-to-r from-primary-400 via-accent-500 to-primary-400 text-center">
+    <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-6">
+      Ready to Try the Anti-Consultant Approach?
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto">
+      No POCs. No 6-month cycles. Just production-ready AI in 3 weeks with a money-back guarantee.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <Button href="/contact" variant="secondary" size="lg" class="bg-white text-primary-800 hover:bg-gray-100 text-lg px-8">
+        Book Your 3-Week Sprint →
+      </Button>
+      <Button href="/case-studies" variant="outline" size="lg" class="border-2 border-white text-white hover:bg-white hover:text-primary-800 text-lg px-8">
+        See Our Work
+      </Button>
+    </div>
+    <p class="text-sm mt-6 opacity-90">
+      ⚡ Start within 48 hours • 💯 Working solution or full refund • 🔓 You own everything
+    </p>
+  </Section>
+</BaseLayout>

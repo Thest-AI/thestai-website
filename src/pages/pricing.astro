@@ -1,0 +1,600 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Section from '../components/Section.astro';
+import GradientText from '../components/GradientText.astro';
+
+const pricingTiers = [
+  {
+    name: 'Starter Sprint',
+    price: '$25,000',
+    subtitle: 'Single use case',
+    description: 'Perfect for testing AI with one high-impact use case',
+    features: [
+      {
+        title: 'Core Implementation',
+        items: [
+          '3-week implementation cycle',
+          '1 production-ready AI solution',
+          'Week 1: Discovery & Architecture',
+          'Week 2: Build & Integrate',
+          'Week 3: Deploy & Train',
+        ],
+      },
+      {
+        title: 'Included Services ($15K value)',
+        items: [
+          '6 months of maintenance ($3K value)',
+          'Custom AI agent for sales team ($5K value)',
+          'RAG knowledge base setup ($4K value)',
+          'Priority support channel ($2K value)',
+          'Quarterly optimization review ($1K value)',
+        ],
+      },
+      {
+        title: 'Deliverables',
+        items: [
+          'Production-ready code',
+          'Complete documentation',
+          'Team training session',
+          'Deployment playbook',
+          'Open-source models (you own everything)',
+        ],
+      },
+      {
+        title: 'Support & Guarantee',
+        items: [
+          'Direct Slack access during sprint',
+          'Daily progress updates',
+          'Working solution or full refund',
+          'Start within 48 hours of payment',
+        ],
+      },
+    ],
+    cta: 'Book Starter Sprint',
+    href: '/contact',
+    popular: false,
+  },
+  {
+    name: 'Growth Sprint',
+    price: '$45,000',
+    subtitle: '3 use cases',
+    description: 'Scale AI across multiple departments for maximum ROI',
+    features: [
+      {
+        title: 'Everything in Starter, Plus:',
+        items: [
+          '3 parallel AI solutions',
+          'Multi-department rollout',
+          'Cross-functional integrations',
+          'Advanced automation workflows',
+        ],
+      },
+      {
+        title: 'Extended Services',
+        items: [
+          'Everything from Starter tier ($15K value)',
+          'Additional AI agents ($10K value)',
+          'Advanced fine-tuning ($15K value)',
+          'Custom model optimization',
+          'Integration with existing systems',
+        ],
+      },
+      {
+        title: 'Priority Support',
+        items: [
+          'Dedicated project manager',
+          'Weekly strategic reviews',
+          'Priority bug fixes & updates',
+          'Extended 8-month maintenance',
+          'Monthly optimization sessions',
+        ],
+      },
+      {
+        title: 'Ideal For',
+        items: [
+          'Series A-C startups',
+          'SMBs with $5M-50M revenue',
+          'Companies scaling AI operations',
+          'Multi-department AI needs',
+        ],
+      },
+    ],
+    cta: 'Book Growth Sprint',
+    href: '/contact',
+    popular: true,
+  },
+  {
+    name: 'Scale Sprint',
+    price: '$75,000',
+    subtitle: 'Unlimited for 3 months',
+    description: 'Complete AI transformation across your entire organization',
+    features: [
+      {
+        title: 'Everything in Growth, Plus:',
+        items: [
+          'Unlimited AI use cases for 3 months',
+          'Dedicated AI engineering team',
+          'Enterprise-grade infrastructure',
+          'Company-wide AI transformation',
+        ],
+      },
+      {
+        title: 'White-Glove Service',
+        items: [
+          'Dedicated senior AI engineer',
+          'Weekly executive strategy calls',
+          'On-demand implementation support',
+          'Custom model development',
+          'Advanced analytics & reporting',
+        ],
+      },
+      {
+        title: 'Enterprise Features',
+        items: [
+          'Multi-department coordination',
+          'Custom training programs for teams',
+          'SOC 2 / HIPAA compliance support',
+          'Data sovereignty options',
+          'API & microservices architecture',
+        ],
+      },
+      {
+        title: 'Long-term Partnership',
+        items: [
+          '12 months of maintenance',
+          'Quarterly roadmap planning',
+          'Annual AI strategy review',
+          'First access to new AI capabilities',
+        ],
+      },
+    ],
+    cta: 'Book Scale Sprint',
+    href: '/contact',
+    popular: false,
+  },
+];
+
+const comparisonRows = [
+  {
+    feature: 'Implementation Timeline',
+    traditional: '6-12 months',
+    thestai: '21 days',
+    highlight: true,
+  },
+  {
+    feature: 'Starting Price',
+    traditional: '$500,000+',
+    thestai: '$25,000',
+    highlight: true,
+  },
+  {
+    feature: 'POC / Proof of Concept',
+    traditional: 'Yes (never ships)',
+    thestai: 'No - Production only',
+    highlight: false,
+  },
+  {
+    feature: 'Infrastructure Costs',
+    traditional: '$10K-50K/month',
+    thestai: '$500-2K/month',
+    highlight: true,
+  },
+  {
+    feature: 'Vendor Lock-in',
+    traditional: 'OpenAI dependency',
+    thestai: 'Open-source (you own it)',
+    highlight: false,
+  },
+  {
+    feature: 'Model Customization',
+    traditional: 'Limited or expensive',
+    thestai: 'Fully customizable',
+    highlight: false,
+  },
+  {
+    feature: 'Data Privacy',
+    traditional: 'Data leaves your cloud',
+    thestai: 'Deploy in your cloud',
+    highlight: false,
+  },
+  {
+    feature: 'Success Guarantee',
+    traditional: 'None',
+    thestai: 'Working solution or refund',
+    highlight: true,
+  },
+  {
+    feature: 'Maintenance',
+    traditional: '$50K+/year',
+    thestai: 'Included (6-12 months)',
+    highlight: false,
+  },
+];
+
+const retainerOptions = [
+  {
+    name: 'AI Maintenance',
+    price: '$2,000/month',
+    description: 'After your initial sprint',
+    features: [
+      'Model monitoring & optimization',
+      'Bug fixes & updates',
+      'Performance improvements',
+      'Email support (48h response)',
+    ],
+  },
+  {
+    name: 'AI Evolution',
+    price: '$5,000/month',
+    description: 'Continuous improvement',
+    features: [
+      'Everything in Maintenance',
+      'Monthly feature additions',
+      'New AI agent development',
+      'Priority support (24h response)',
+      'Quarterly strategy sessions',
+    ],
+  },
+  {
+    name: 'AI Partnership',
+    price: '$10,000/month',
+    description: 'Full AI operations partner',
+    features: [
+      'Everything in Evolution',
+      'Dedicated engineering hours',
+      'Unlimited AI implementations',
+      'Slack support (4h response)',
+      'Monthly executive reviews',
+    ],
+  },
+];
+
+const faqs = [
+  {
+    question: 'What exactly is included in a 3-Week Sprint?',
+    answer:
+      'Each sprint includes Week 1 (Discovery & Design), Week 2 (Build & Integrate), and Week 3 (Deploy & Train). You get a production-ready AI solution, complete documentation, team training, 6 months of maintenance, and all bonuses listed in your tier. Your team only needs to participate in 3 calls during the sprint.',
+  },
+  {
+    question: 'What if you don\'t deliver in 21 days?',
+    answer:
+      'We guarantee delivery in 21 days or you get a full refund, no questions asked. In 3+ years, we\'ve never missed a deadline. Our proven methodology and productized approach ensure we ship on time, every time.',
+  },
+  {
+    question: 'Do you really use 100% open-source models?',
+    answer:
+      'Yes. We primarily use Llama 3, Mistral, and other open-source models that you can self-host. This means no OpenAI dependency, no unpredictable API costs, and complete data sovereignty. You own everything we build.',
+  },
+  {
+    question: 'How much does it cost to run the AI solution after launch?',
+    answer:
+      'Infrastructure costs range from $500-2K/month depending on usage, vs $10K-50K/month with closed-source APIs. We optimize for cost-efficiency and can deploy in your cloud (AWS, GCP, Azure) or we can manage hosting for you.',
+  },
+  {
+    question: 'What industries do you work with?',
+    answer:
+      'We specialize in FinTech, Healthcare, E-commerce, Legal, SaaS, and B2B services. Our solutions are industry-agnostic but we have deep expertise in RAG systems, document intelligence, customer support automation, and sales AI.',
+  },
+  {
+    question: 'Can you handle HIPAA/SOC 2 compliance?',
+    answer:
+      'Yes. We build HIPAA-compliant and SOC 2-ready solutions. Since we deploy in your cloud using open-source models, your data never leaves your infrastructure, making compliance much simpler than with third-party APIs.',
+  },
+  {
+    question: 'What happens after the 3-week sprint?',
+    answer:
+      'You get 6-12 months of included maintenance (depending on your tier). After that, you can continue with one of our retainer plans ($2K-10K/month), hire us for additional sprints, or manage the solution yourself - you own all the code and models.',
+  },
+  {
+    question: 'How do I know if my use case is feasible in 3 weeks?',
+    answer:
+      'Book a free discovery call or take our AI Readiness Quiz. We\'ll assess your use case and give you an honest answer. If it\'s not a good fit for a 3-week sprint, we\'ll tell you upfront and suggest alternatives.',
+  },
+  {
+    question: 'Do you offer payment plans?',
+    answer:
+      'Yes. We offer 50% upfront, 50% on delivery for all tiers. For Scale Sprint, we can arrange monthly payments over the 3-month engagement. We also accept wire transfer, ACH, and credit card (Stripe).',
+  },
+  {
+    question: 'What makes Thest AI different from other AI consultants?',
+    answer:
+      'We don\'t do POCs - we ship to production. We don\'t use expensive closed-source APIs - we use open-source models. We don\'t take 6 months - we deliver in 3 weeks. We don\'t have hidden costs - our pricing is 100% transparent. And we guarantee results or give you a full refund.',
+  },
+];
+---
+
+<BaseLayout
+  title="Pricing - 3-Week AI Sprint | Transparent Pricing | Thest AI"
+  description="$25K, $45K, or $75K for a production-ready AI solution in 3 weeks. No hidden costs. No POCs. Working solution or full refund."
+>
+  <!-- Hero Section -->
+  <Section class="pt-32 pb-16 bg-gradient-to-b from-primary-900 to-primary-800 text-center">
+    <div class="max-w-4xl mx-auto">
+      <div class="inline-block mb-6 px-4 py-2 bg-accent-500 bg-opacity-20 border border-accent-500 rounded-full">
+        <span class="text-accent-500 font-semibold text-sm">💰 100% Transparent Pricing. No Hidden Costs.</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold mb-6">
+        <GradientText>Fixed-Price AI Sprints</GradientText>
+      </h1>
+
+      <p class="text-xl sm:text-2xl text-gray-300 mb-8">
+        Choose your tier. Book your sprint. Go live in 21 days.<br />
+        <span class="text-white font-bold">1/10th the cost</span> of enterprise consultants.
+      </p>
+
+      <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+        <div class="bg-primary-800 bg-opacity-50 border border-primary-700 rounded-lg p-4">
+          <div class="text-3xl font-bold gradient-text mb-1">$25K</div>
+          <div class="text-gray-400 text-sm">Starter Sprint</div>
+        </div>
+        <div class="bg-accent-500 bg-opacity-10 border-2 border-accent-500 rounded-lg p-4">
+          <div class="text-3xl font-bold gradient-text mb-1">$45K</div>
+          <div class="text-gray-300 text-sm font-semibold">Growth Sprint</div>
+        </div>
+        <div class="bg-primary-800 bg-opacity-50 border border-primary-700 rounded-lg p-4">
+          <div class="text-3xl font-bold gradient-text mb-1">$75K</div>
+          <div class="text-gray-400 text-sm">Scale Sprint</div>
+        </div>
+      </div>
+
+      <Button href="#pricing-tiers" size="lg">
+        Compare Sprint Tiers →
+      </Button>
+    </div>
+  </Section>
+
+  <!-- Pricing Tiers -->
+  <Section id="pricing-tiers" class="bg-primary-900">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>Choose Your Sprint Tier</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        All tiers include 21-day delivery, working solution guarantee, and 6-12 months maintenance
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8 mb-16">
+      {pricingTiers.map((tier) => (
+        <Card
+          variant={tier.popular ? 'gradient' : 'default'}
+          class={`${tier.popular ? 'border-2 border-accent-500 relative lg:scale-105 lg:z-10' : 'border border-primary-700'} flex flex-col`}
+        >
+          {tier.popular && (
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 px-6 py-2 bg-accent-500 rounded-full font-bold text-sm">
+              🌟 MOST POPULAR
+            </div>
+          )}
+
+          <div class="text-center mb-6 pb-6 border-b border-primary-700">
+            <h3 class="text-3xl font-bold mb-2">{tier.name}</h3>
+            <div class="text-5xl sm:text-6xl font-bold gradient-text my-4">{tier.price}</div>
+            <p class="text-gray-300 font-semibold mb-2">{tier.subtitle}</p>
+            <p class="text-gray-400 text-sm">{tier.description}</p>
+          </div>
+
+          <div class="flex-1 space-y-6 mb-8">
+            {tier.features.map((section) => (
+              <div>
+                <h4 class="font-bold mb-3 text-accent-500">{section.title}</h4>
+                <ul class="space-y-2">
+                  {section.items.map((item) => (
+                    <li class="flex items-start text-sm text-gray-300">
+                      <span class="text-accent-500 mr-2 mt-0.5">✓</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <Button href={tier.href} variant={tier.popular ? 'primary' : 'outline'} size="lg" class="w-full">
+            {tier.cta} →
+          </Button>
+        </Card>
+      ))}
+    </div>
+
+    <!-- Money-Back Guarantee -->
+    <Card variant="gradient" class="max-w-4xl mx-auto text-center border-2 border-accent-500">
+      <div class="text-6xl mb-4">🛡️</div>
+      <h3 class="text-3xl font-bold mb-4">100% Money-Back Guarantee</h3>
+      <p class="text-lg text-gray-100 mb-6">
+        If we don't deliver a working, production-ready solution in 21 days, you get a <span class="font-bold">full refund</span>. No questions asked. No fine print.
+      </p>
+      <div class="grid md:grid-cols-3 gap-6 text-sm">
+        <div>
+          <div class="text-3xl mb-2">⚡</div>
+          <div class="font-semibold mb-1">Hard 21-Day Deadline</div>
+          <div class="text-gray-300">We've never missed it in 3+ years</div>
+        </div>
+        <div>
+          <div class="text-3xl mb-2">🚀</div>
+          <div class="font-semibold mb-1">Production-Ready Code</div>
+          <div class="text-gray-300">Not a POC, actual working software</div>
+        </div>
+        <div>
+          <div class="text-3xl mb-2">💯</div>
+          <div class="font-semibold mb-1">No-Risk Guarantee</div>
+          <div class="text-gray-300">Your investment is 100% protected</div>
+        </div>
+      </div>
+    </Card>
+  </Section>
+
+  <!-- Comparison Table -->
+  <Section class="bg-primary-800">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>Thest AI vs Traditional Consultants</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        See why companies are switching from enterprise AI consultants to our 3-week sprints
+      </p>
+    </div>
+
+    <div class="max-w-5xl mx-auto overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="border-b-2 border-primary-700">
+            <th class="text-left py-4 px-4 text-gray-400 font-semibold">Feature</th>
+            <th class="text-center py-4 px-4">
+              <div class="text-red-400 font-semibold mb-1">Traditional Consultants</div>
+              <div class="text-xs text-gray-500">Enterprise AI Firms</div>
+            </th>
+            <th class="text-center py-4 px-4">
+              <div class="text-accent-500 font-semibold mb-1">Thest AI</div>
+              <div class="text-xs text-gray-400">3-Week Sprint Model</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparisonRows.map((row, index) => (
+            <tr class={`border-b border-primary-700 ${row.highlight ? 'bg-primary-900 bg-opacity-50' : ''}`}>
+              <td class="py-4 px-4 font-semibold">{row.feature}</td>
+              <td class="py-4 px-4 text-center text-red-400">{row.traditional}</td>
+              <td class="py-4 px-4 text-center text-accent-500 font-semibold">{row.thestai}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-center mt-12">
+      <div class="inline-block bg-primary-900 border border-accent-500 rounded-lg p-6">
+        <div class="text-4xl font-bold gradient-text mb-2">$475,000</div>
+        <div class="text-gray-300">Average savings vs enterprise consultants</div>
+        <div class="text-sm text-gray-400 mt-2">Based on typical $500K enterprise contract vs $25K starter sprint</div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Retainer Plans -->
+  <Section class="bg-primary-900">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>Ongoing Support & Retainers</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        After your initial sprint, continue evolving your AI with monthly retainer plans
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      {retainerOptions.map((option) => (
+        <Card variant="hover" class="border border-primary-700">
+          <h3 class="text-2xl font-bold mb-2">{option.name}</h3>
+          <div class="text-4xl font-bold gradient-text mb-2">{option.price}</div>
+          <p class="text-gray-400 text-sm mb-6">{option.description}</p>
+          <ul class="space-y-3 mb-6">
+            {option.features.map((feature) => (
+              <li class="flex items-start text-sm text-gray-300">
+                <span class="text-accent-500 mr-2">✓</span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <Button href="/contact" variant="outline" class="w-full">
+            Learn More
+          </Button>
+        </Card>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <p class="text-gray-400 max-w-2xl mx-auto">
+        All retainer plans are month-to-month. Cancel anytime. No long-term contracts.
+        Or manage the solution yourself - you own all the code.
+      </p>
+    </div>
+  </Section>
+
+  <!-- ROI Calculator CTA -->
+  <Section class="bg-gradient-to-br from-primary-800 to-primary-900">
+    <Card variant="gradient" class="max-w-4xl mx-auto border-2 border-accent-500">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <div class="text-5xl mb-4">📊</div>
+          <h3 class="text-3xl font-bold mb-4">Calculate Your ROI</h3>
+          <p class="text-gray-300 mb-6">
+            See exactly how much you'll save with our 3-week sprint model vs traditional enterprise consultants.
+          </p>
+          <Button href="/ai-readiness-quiz" size="lg">
+            Take AI Readiness Quiz →
+          </Button>
+        </div>
+        <div class="bg-primary-900 bg-opacity-50 rounded-lg p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b border-primary-700">
+            <span class="text-gray-400">Enterprise AI Consultant:</span>
+            <span class="text-red-400 font-bold text-xl">$500,000</span>
+          </div>
+          <div class="flex justify-between items-center pb-3 border-b border-primary-700">
+            <span class="text-gray-400">6-12 month timeline:</span>
+            <span class="text-red-400 font-bold">180 days</span>
+          </div>
+          <div class="flex justify-between items-center pb-3 border-b border-accent-500">
+            <span class="text-white font-semibold">Thest AI Growth Sprint:</span>
+            <span class="text-accent-500 font-bold text-xl">$45,000</span>
+          </div>
+          <div class="flex justify-between items-center pb-3 border-b border-accent-500">
+            <span class="text-white font-semibold">3-week timeline:</span>
+            <span class="text-accent-500 font-bold">21 days</span>
+          </div>
+          <div class="flex justify-between items-center pt-2">
+            <span class="text-white font-bold">You Save:</span>
+            <span class="text-accent-500 font-bold text-2xl">$455,000</span>
+          </div>
+          <div class="text-center text-xs text-gray-400 pt-2">
+            + 159 days faster to market
+          </div>
+        </div>
+      </div>
+    </Card>
+  </Section>
+
+  <!-- FAQ Section -->
+  <Section class="bg-primary-900">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>Pricing FAQ</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        Everything you need to know about our pricing and delivery model
+      </p>
+    </div>
+
+    <div class="max-w-4xl mx-auto space-y-6">
+      {faqs.map((faq) => (
+        <Card variant="default" class="border border-primary-700">
+          <h3 class="text-xl font-bold mb-3 text-accent-500">{faq.question}</h3>
+          <p class="text-gray-300 leading-relaxed">{faq.answer}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Final CTA -->
+  <Section class="bg-gradient-to-r from-primary-400 via-accent-500 to-primary-400 text-center">
+    <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-6">
+      Ready to Get Started?
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto">
+      Book your 3-week sprint today. Start within 48 hours. Go live in 21 days.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <Button href="/contact" variant="secondary" size="lg" class="bg-white text-primary-800 hover:bg-gray-100 text-lg px-8">
+        Book Your Sprint →
+      </Button>
+      <Button href="/ai-readiness-quiz" variant="outline" size="lg" class="border-2 border-white text-white hover:bg-white hover:text-primary-800 text-lg px-8">
+        Take Readiness Quiz
+      </Button>
+    </div>
+    <p class="text-sm mt-6 opacity-90">
+      💰 50% upfront, 50% on delivery • 🛡️ 100% money-back guarantee
+    </p>
+  </Section>
+</BaseLayout>

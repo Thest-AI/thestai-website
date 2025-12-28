@@ -1,0 +1,108 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+  containerClass?: string;
+  animation?: 'fade-in' | 'slide-up' | 'scale-in';
+  delay?: number;
+}
+
+const {
+  id,
+  class: className = '',
+  containerClass = '',
+  animation = 'fade-in',
+  delay = 0,
+} = Astro.props;
+
+const animationClass = animation ? `animate-${animation}` : '';
+const delayStyle = delay > 0 ? `animation-delay: ${delay}ms;` : '';
+---
+
+<section
+  id={id}
+  class={`py-16 sm:py-24 ${className}`}
+  data-animate
+>
+  <div
+    class={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${containerClass} ${animationClass} opacity-0`}
+    style={delayStyle}
+    data-animate-target
+  >
+    <slot />
+  </div>
+</section>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1,
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('opacity-0');
+        entry.target.classList.add('animate-on-scroll');
+      }
+    });
+  }, observerOptions);
+
+  // Observe all animated elements
+  document.querySelectorAll('[data-animate-target]').forEach((el) => {
+    observer.observe(el);
+  });
+</script>
+
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-on-scroll {
+    animation-duration: 0.6s;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease-out;
+  }
+
+  .animate-fade-in.animate-on-scroll {
+    animation-name: fadeIn;
+  }
+
+  .animate-slide-up.animate-on-scroll {
+    animation-name: slideUp;
+  }
+
+  .animate-scale-in.animate-on-scroll {
+    animation-name: scaleIn;
+  }
+</style>

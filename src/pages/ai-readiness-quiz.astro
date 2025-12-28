@@ -1,0 +1,370 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Section from '../components/Section.astro';
+import GradientText from '../components/GradientText.astro';
+---
+
+<BaseLayout
+  title="AI Readiness Quiz - Find Your Perfect AI Solution | Thest AI"
+  description="Take our 2-minute AI Readiness Quiz to discover which AI solution fits your business best. Get a custom implementation roadmap and ROI estimate."
+>
+  <!-- Hero Section -->
+  <Section class="pt-32 pb-16 bg-gradient-to-b from-primary-900 to-primary-800">
+    <div class="text-center max-w-4xl mx-auto">
+      <div class="inline-block mb-6 px-4 py-2 bg-accent-500 bg-opacity-20 border border-accent-500 rounded-full">
+        <span class="text-accent-500 font-semibold text-sm">🎯 2-Minute Quiz • Instant Results</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold mb-6">
+        <GradientText>AI Readiness Quiz</GradientText>
+      </h1>
+
+      <p class="text-xl sm:text-2xl text-gray-300 mb-8">
+        Answer 8 quick questions to discover which AI solution is perfect for your business
+        and get a custom implementation roadmap.
+      </p>
+
+      <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto">
+        <div class="bg-primary-800 bg-opacity-50 border border-primary-700 rounded-lg p-4">
+          <div class="text-accent-500 font-bold text-2xl mb-1">2 min</div>
+          <div class="text-gray-400 text-xs">To complete</div>
+        </div>
+        <div class="bg-primary-800 bg-opacity-50 border border-primary-700 rounded-lg p-4">
+          <div class="text-accent-500 font-bold text-2xl mb-1">8</div>
+          <div class="text-gray-400 text-xs">Questions</div>
+        </div>
+        <div class="bg-primary-800 bg-opacity-50 border border-primary-700 rounded-lg p-4">
+          <div class="text-accent-500 font-bold text-2xl mb-1">Free</div>
+          <div class="text-gray-400 text-xs">Custom report</div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Quiz Section -->
+  <Section class="bg-primary-900">
+    <div class="max-w-3xl mx-auto">
+      <Card variant="gradient" class="border-2 border-accent-500">
+        <div id="quiz-container">
+          <!-- Question 1 -->
+          <div class="quiz-question active" data-question="1">
+            <h3 class="text-2xl font-bold mb-2">1. What's your primary business challenge?</h3>
+            <p class="text-gray-400 text-sm mb-6">Select the one that matters most to your business right now</p>
+            <div class="space-y-3">
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="customer-support">
+                <div class="font-semibold mb-1">💬 High customer support costs</div>
+                <div class="text-sm text-gray-400">Support tickets overwhelming your team</div>
+              </button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="data-trapped">
+                <div class="font-semibold mb-1">📄 Data trapped in documents</div>
+                <div class="text-sm text-gray-400">Can't find information when you need it</div>
+              </button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="sales-inefficiency">
+                <div class="font-semibold mb-1">📈 Sales team inefficiency</div>
+                <div class="text-sm text-gray-400">SDRs spending too much time on manual tasks</div>
+              </button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="low-conversion">
+                <div class="font-semibold mb-1">🛒 Low conversion rates</div>
+                <div class="text-sm text-gray-400">Generic recommendations not working</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-question hidden" data-question="2">
+            <h3 class="text-2xl font-bold mb-2">2. What's your industry?</h3>
+            <p class="text-gray-400 text-sm mb-6">This helps us recommend the right solution</p>
+            <div class="grid md:grid-cols-2 gap-3">
+              <button class="quiz-option text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="fintech">FinTech / Finance</button>
+              <button class="quiz-option text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="healthcare">Healthcare</button>
+              <button class="quiz-option text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="ecommerce">E-commerce / Retail</button>
+              <button class="quiz-option text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="saas">B2B SaaS</button>
+              <button class="quiz-option text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="legal">Legal</button>
+              <button class="quiz-option text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="other">Other</button>
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-question hidden" data-question="3">
+            <h3 class="text-2xl font-bold mb-2">3. What's your company size?</h3>
+            <p class="text-gray-400 text-sm mb-6">Annual revenue range</p>
+            <div class="space-y-3">
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="startup">Under $1M (Startup)</button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="smb">$1M - $10M (SMB)</button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="midmarket">$10M - $50M (Mid-Market)</button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="enterprise">$50M+ (Enterprise)</button>
+            </div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-question hidden" data-question="4">
+            <h3 class="text-2xl font-bold mb-2">4. How urgently do you need a solution?</h3>
+            <p class="text-gray-400 text-sm mb-6">Timeline for implementation</p>
+            <div class="space-y-3">
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="asap">
+                <div class="font-semibold mb-1">⚡ ASAP (within 1 month)</div>
+                <div class="text-sm text-gray-400">This is urgent for our business</div>
+              </button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="quarter">
+                <div class="font-semibold mb-1">📅 This quarter (1-3 months)</div>
+                <div class="text-sm text-gray-400">Planning to implement soon</div>
+              </button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="exploring">
+                <div class="font-semibold mb-1">🔍 Exploring (3-6 months)</div>
+                <div class="text-sm text-gray-400">Still researching options</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="quiz-question hidden" data-question="5">
+            <h3 class="text-2xl font-bold mb-2">5. What's your budget range?</h3>
+            <p class="text-gray-400 text-sm mb-6">For the initial AI implementation</p>
+            <div class="space-y-3">
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="starter">
+                <div class="font-semibold mb-1">$25K (Starter Sprint)</div>
+                <div class="text-sm text-gray-400">Single use case, quick win</div>
+              </button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="growth">
+                <div class="font-semibold mb-1">$45K (Growth Sprint)</div>
+                <div class="text-sm text-gray-400">3 use cases, multi-department</div>
+              </button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="scale">
+                <div class="font-semibold mb-1">$75K (Scale Sprint)</div>
+                <div class="text-sm text-gray-400">Unlimited for 3 months</div>
+              </button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="flexible">
+                <div class="font-semibold mb-1">Flexible</div>
+                <div class="text-sm text-gray-400">Depends on ROI</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question 6 -->
+          <div class="quiz-question hidden" data-question="6">
+            <h3 class="text-2xl font-bold mb-2">6. Do you have technical resources in-house?</h3>
+            <p class="text-gray-400 text-sm mb-6">Engineering or data science team</p>
+            <div class="space-y-3">
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="yes-team">Yes, we have a tech team</button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="some-resources">Some technical resources</button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="no-team">No, need full implementation</button>
+            </div>
+          </div>
+
+          <!-- Question 7 -->
+          <div class="quiz-question hidden" data-question="7">
+            <h3 class="text-2xl font-bold mb-2">7. What's most important to you?</h3>
+            <p class="text-gray-400 text-sm mb-6">Pick your top priority</p>
+            <div class="space-y-3">
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="speed">⚡ Speed (deploy in 3 weeks)</button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="cost">💰 Cost savings vs alternatives</button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="ownership">🔓 Data ownership & control</button>
+              <button class="quiz-option w-full text-left p-4 bg-primary-800 hover:bg-primary-700 border-2 border-transparent hover:border-accent-500 rounded-lg transition-all" data-value="results">📊 Proven results & ROI</button>
+            </div>
+          </div>
+
+          <!-- Question 8 -->
+          <div class="quiz-question hidden" data-question="8">
+            <h3 class="text-2xl font-bold mb-2">8. How should we contact you with your results?</h3>
+            <p class="text-gray-400 text-sm mb-6">Get your custom AI roadmap via email</p>
+            <form id="quiz-form" class="space-y-4">
+              <div>
+                <label for="name" class="block text-sm font-semibold mb-2">Full Name *</label>
+                <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-primary-800 border border-primary-700 rounded-lg focus:border-accent-500 focus:outline-none" placeholder="John Doe">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-semibold mb-2">Work Email *</label>
+                <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-primary-800 border border-primary-700 rounded-lg focus:border-accent-500 focus:outline-none" placeholder="john@company.com">
+              </div>
+              <div>
+                <label for="company" class="block text-sm font-semibold mb-2">Company Name *</label>
+                <input type="text" id="company" name="company" required class="w-full px-4 py-3 bg-primary-800 border border-primary-700 rounded-lg focus:border-accent-500 focus:outline-none" placeholder="Acme Inc">
+              </div>
+              <button type="submit" class="w-full px-6 py-4 bg-accent-500 hover:bg-accent-600 text-white font-bold rounded-lg transition-colors text-lg">
+                Get My Custom AI Roadmap →
+              </button>
+            </form>
+          </div>
+
+          <!-- Results Section (Hidden Initially) -->
+          <div id="quiz-results" class="hidden">
+            <div class="text-center mb-8">
+              <div class="text-6xl mb-4">🎉</div>
+              <h3 class="text-3xl font-bold mb-3">Your AI Readiness Report is Ready!</h3>
+              <p class="text-gray-300">We've sent a detailed custom roadmap to your email.</p>
+            </div>
+
+            <div id="recommendation" class="bg-accent-500 bg-opacity-10 border-2 border-accent-500 rounded-lg p-6 mb-6">
+              <!-- Recommendation will be inserted here -->
+            </div>
+
+            <div class="text-center">
+              <Button href="/contact" size="lg">
+                Book Your 3-Week Sprint Now →
+              </Button>
+              <p class="text-sm text-gray-400 mt-4">Or call us at (555) 123-4567 to discuss your roadmap</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-8 pt-6 border-t border-primary-700">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm text-gray-400">Progress</span>
+            <span class="text-sm font-semibold text-accent-500"><span id="current-question">1</span> of 8</span>
+          </div>
+          <div class="w-full bg-primary-800 rounded-full h-2">
+            <div id="progress-bar" class="bg-gradient-to-r from-primary-400 to-accent-500 h-2 rounded-full transition-all duration-300" style="width: 12.5%"></div>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Benefits Section -->
+  <Section class="bg-primary-800">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-heading font-bold mb-4">
+        <GradientText>What You'll Get</GradientText>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <Card variant="hover">
+        <div class="text-5xl mb-4 text-center">🎯</div>
+        <h3 class="text-xl font-bold mb-3 text-center">Custom AI Solution</h3>
+        <p class="text-gray-400 text-center text-sm">Based on your specific industry, challenges, and budget</p>
+      </Card>
+      <Card variant="hover">
+        <div class="text-5xl mb-4 text-center">💰</div>
+        <h3 class="text-xl font-bold mb-3 text-center">ROI Estimate</h3>
+        <p class="text-gray-400 text-center text-sm">Projected cost savings and revenue impact for your business</p>
+      </Card>
+      <Card variant="hover">
+        <div class="text-5xl mb-4 text-center">📅</div>
+        <h3 class="text-xl font-bold mb-3 text-center">Implementation Timeline</h3>
+        <p class="text-gray-400 text-center text-sm">Exact 3-week sprint roadmap with milestones</p>
+      </Card>
+    </div>
+  </Section>
+
+  <script is:inline>
+    // Quiz Logic
+    let currentQuestion = 1;
+    const totalQuestions = 8;
+    const answers = {};
+
+    // Quiz Options Click Handler
+    document.querySelectorAll('.quiz-option').forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const questionDiv = this.closest('.quiz-question');
+        const questionNum = parseInt(questionDiv.dataset.question);
+        const value = this.dataset.value;
+
+        // Store answer
+        answers[`question${questionNum}`] = value;
+
+        // Move to next question or submit
+        if (questionNum < totalQuestions) {
+          nextQuestion();
+        }
+      });
+    });
+
+    // Form Submit Handler
+    document.getElementById('quiz-form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Store form data
+      answers.name = document.getElementById('name').value;
+      answers.email = document.getElementById('email').value;
+      answers.company = document.getElementById('company').value;
+
+      // Show results
+      showResults();
+    });
+
+    function nextQuestion() {
+      // Hide current question
+      document.querySelector(`.quiz-question[data-question="${currentQuestion}"]`)?.classList.add('hidden');
+      document.querySelector(`.quiz-question[data-question="${currentQuestion}"]`)?.classList.remove('active');
+
+      // Show next question
+      currentQuestion++;
+      document.querySelector(`.quiz-question[data-question="${currentQuestion}"]`)?.classList.remove('hidden');
+      document.querySelector(`.quiz-question[data-question="${currentQuestion}"]`)?.classList.add('active');
+
+      // Update progress
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const progress = (currentQuestion / totalQuestions) * 100;
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      document.getElementById('current-question').textContent = currentQuestion;
+    }
+
+    function showResults() {
+      // Hide all questions
+      document.querySelectorAll('.quiz-question').forEach(q => q.classList.add('hidden'));
+
+      // Generate recommendation based on answers
+      const recommendation = generateRecommendation();
+
+      // Show results
+      document.getElementById('recommendation').innerHTML = recommendation;
+      document.getElementById('quiz-results').classList.remove('hidden');
+      document.getElementById('progress-bar').style.width = '100%';
+    }
+
+    function generateRecommendation() {
+      const challenge = answers.question1;
+
+      let solution, description, pricing;
+
+      // Simple recommendation logic
+      switch(challenge) {
+        case 'customer-support':
+          solution = '💬 AI Customer Support Automation';
+          description = 'Based on your needs, we recommend our AI Customer Support Automation solution. Automate 70%+ of support queries and reduce costs by 15-30%.';
+          pricing = '$2-5K/month after $25K implementation';
+          break;
+        case 'data-trapped':
+          solution = '📚 RAG-as-a-Service';
+          description = 'Perfect for your use case! Our RAG-as-a-Service solution will make all your business data searchable and accessible through ChatGPT-like interface.';
+          pricing = '$5-15K/month after $25K implementation';
+          break;
+        case 'sales-inefficiency':
+          solution = '📈 AI Sales Assistant';
+          description = 'We recommend our AI Sales Assistant to automate lead qualification, personalized outreach, and CRM management. 3x your qualified leads.';
+          pricing = '$3-6K/month after $45K implementation';
+          break;
+        case 'low-conversion':
+          solution = '🛒 E-commerce Personalization Engine';
+          description = 'Our AI-powered personalization engine can increase your conversion rate by 45% with intelligent product recommendations.';
+          pricing = '$1-5K/month after $25K implementation';
+          break;
+        default:
+          solution = '🎯 Custom AI Solution';
+          description = 'Based on your unique needs, we\'ll create a custom AI solution tailored to your business.';
+          pricing = 'Custom pricing';
+      }
+
+      return `
+        <h4 class="text-2xl font-bold mb-3">Recommended Solution: ${solution}</h4>
+        <p class="text-gray-300 mb-4">${description}</p>
+        <div class="bg-primary-900 rounded-lg p-4 mb-4">
+          <div class="text-sm text-gray-400 mb-1">Estimated Pricing</div>
+          <div class="text-xl font-bold text-accent-500">${pricing}</div>
+        </div>
+        <div class="bg-primary-900 rounded-lg p-4">
+          <div class="text-sm text-gray-400 mb-1">Implementation Timeline</div>
+          <div class="text-xl font-bold text-accent-500">21 days to production</div>
+        </div>
+      `;
+    }
+  </script>
+</BaseLayout>

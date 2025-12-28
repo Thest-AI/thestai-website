@@ -1,0 +1,5 @@
+# Redirect rules for Cloudflare Pages / Netlify
+# Preserve SEO for any old Wix URLs that may have been indexed
+
+# Wix blog posts used /post/ path, Astro uses /blog/
+/post/*    /blog/:splat    301

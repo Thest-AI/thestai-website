@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/Card.astro';
+import Section from '../components/Section.astro';
+import GradientText from '../components/GradientText.astro';
+
+const contactInfo = [
+  {
+    title: 'Email',
+    value: 'hello@thestai.com',
+    icon: '📧',
+    href: 'mailto:hello@thestai.com',
+  },
+  {
+    title: 'Phone',
+    value: '+1 (555) 123-4567',
+    icon: '📞',
+    href: 'tel:+15551234567',
+  },
+  {
+    title: 'Location',
+    value: 'San Francisco, CA',
+    icon: '📍',
+    href: '#',
+  },
+];
+---
+
+<BaseLayout title="Contact Us - Thest AI" description="Get in touch with Thest AI to discuss your AI needs. Schedule a free consultation today.">
+  <!-- Hero Section -->
+  <Section class="pt-32 pb-16 bg-gradient-to-b from-primary-900 to-primary-800">
+    <div class="text-center">
+      <h1 class="text-5xl sm:text-6xl font-heading font-bold mb-6">
+        <GradientText>Get in Touch</GradientText>
+      </h1>
+      <p class="text-xl sm:text-2xl text-gray-300 max-w-3xl mx-auto">
+        Let's discuss how AI can transform your business. Schedule a free consultation today.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Contact Section -->
+  <Section class="bg-primary-800">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <!-- Contact Form -->
+      <div>
+        <h2 class="text-3xl font-heading font-bold mb-6">
+          Send Us a Message
+        </h2>
+        <Card>
+          <form
+            id="contact-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            class="space-y-6"
+          >
+            <!-- Replace with your Web3Forms access key -->
+            <!-- Get one free at https://web3forms.com -->
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+            <input type="hidden" name="subject" value="New Contact Form Submission from Thest AI" />
+            <input type="hidden" name="from_name" value="Thest AI Website" />
+
+            <!-- Honeypot for spam protection -->
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+            <div>
+              <label for="name" class="block text-sm font-medium mb-2">
+                Full Name <span class="text-accent-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                class="w-full px-4 py-3 bg-primary-700 border border-primary-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent text-white placeholder-gray-400"
+                placeholder="John Doe"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium mb-2">
+                Email Address <span class="text-accent-500">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="w-full px-4 py-3 bg-primary-700 border border-primary-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent text-white placeholder-gray-400"
+                placeholder="john@company.com"
+              />
+            </div>
+
+            <div>
+              <label for="company" class="block text-sm font-medium mb-2">
+                Company Name
+              </label>
+              <input
+                type="text"
+                id="company"
+                name="company"
+                class="w-full px-4 py-3 bg-primary-700 border border-primary-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent text-white placeholder-gray-400"
+                placeholder="Acme Corp"
+              />
+            </div>
+
+            <div>
+              <label for="service" class="block text-sm font-medium mb-2">
+                Service Interest
+              </label>
+              <select
+                id="service"
+                name="service"
+                class="w-full px-4 py-3 bg-primary-700 border border-primary-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent text-white"
+              >
+                <option value="">Select a service...</option>
+                <option value="ai-strategy">AI Strategy & Consulting</option>
+                <option value="custom-ai">Custom AI Development</option>
+                <option value="machine-learning">Machine Learning</option>
+                <option value="nlp">Natural Language Processing</option>
+                <option value="computer-vision">Computer Vision</option>
+                <option value="ai-integration">AI Integration</option>
+                <option value="model-optimization">Model Optimization</option>
+                <option value="training-support">AI Training & Support</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium mb-2">
+                Message <span class="text-accent-500">*</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows="5"
+                class="w-full px-4 py-3 bg-primary-700 border border-primary-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent text-white placeholder-gray-400 resize-none"
+                placeholder="Tell us about your project and AI needs..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full px-6 py-3 bg-gradient-to-r from-primary-400 to-accent-500 text-white font-semibold rounded-lg hover:scale-105 transition-transform duration-200 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-500"
+            >
+              Send Message
+            </button>
+
+            <div id="form-message" class="hidden text-center p-4 rounded-lg"></div>
+          </form>
+        </Card>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h2 class="text-3xl font-heading font-bold mb-6">
+          Contact Information
+        </h2>
+        <div class="space-y-6 mb-8">
+          {contactInfo.map((info) => (
+            <Card variant="hover">
+              <a
+                href={info.href}
+                class="flex items-center space-x-4 group"
+              >
+                <div class="text-4xl">{info.icon}</div>
+                <div>
+                  <h3 class="text-lg font-semibold group-hover:text-accent-500 transition-colors">
+                    {info.title}
+                  </h3>
+                  <p class="text-gray-400">{info.value}</p>
+                </div>
+              </a>
+            </Card>
+          ))}
+        </div>
+
+        <Card variant="gradient">
+          <h3 class="text-2xl font-semibold mb-4">Business Hours</h3>
+          <div class="space-y-2 text-gray-300">
+            <p><span class="font-semibold">Monday - Friday:</span> 9:00 AM - 6:00 PM PST</p>
+            <p><span class="font-semibold">Saturday:</span> 10:00 AM - 4:00 PM PST</p>
+            <p><span class="font-semibold">Sunday:</span> Closed</p>
+          </div>
+          <p class="text-sm text-gray-400 mt-4">
+            * We typically respond within 24 hours on business days
+          </p>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- FAQ Section -->
+  <Section class="bg-primary-900">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>Frequently Asked Questions</GradientText>
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+      <Card>
+        <h3 class="text-xl font-semibold mb-3">How long does an AI project typically take?</h3>
+        <p class="text-gray-400">
+          Project timelines vary based on complexity, but most projects range from 8-16 weeks from discovery to deployment.
+        </p>
+      </Card>
+      <Card>
+        <h3 class="text-xl font-semibold mb-3">What industries do you work with?</h3>
+        <p class="text-gray-400">
+          We work across various industries including healthcare, finance, e-commerce, manufacturing, and technology.
+        </p>
+      </Card>
+      <Card>
+        <h3 class="text-xl font-semibold mb-3">Do you provide ongoing support?</h3>
+        <p class="text-gray-400">
+          Yes, we offer 24/7 support, continuous monitoring, and optimization services for all deployed AI systems.
+        </p>
+      </Card>
+      <Card>
+        <h3 class="text-xl font-semibold mb-3">What's the cost of an AI project?</h3>
+        <p class="text-gray-400">
+          Costs vary based on project scope and requirements. Contact us for a free consultation and custom quote.
+        </p>
+      </Card>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const messageDiv = document.getElementById('form-message');
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const originalText = button.textContent;
+
+      // Disable button and show loading state
+      button.disabled = true;
+      button.textContent = 'Sending...';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // Show success message
+          if (messageDiv) {
+            messageDiv.classList.remove('hidden', 'bg-red-500');
+            messageDiv.classList.add('bg-green-500');
+            messageDiv.textContent = 'Thank you! Your message has been sent successfully. We\'ll get back to you soon.';
+          }
+          form.reset();
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (error) {
+        // Show error message
+        if (messageDiv) {
+          messageDiv.classList.remove('hidden', 'bg-green-500');
+          messageDiv.classList.add('bg-red-500');
+          messageDiv.textContent = 'Oops! Something went wrong. Please try again or email us directly.';
+        }
+      } finally {
+        // Re-enable button
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    });
+  }
+</script>

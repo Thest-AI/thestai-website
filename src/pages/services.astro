@@ -1,0 +1,512 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Section from '../components/Section.astro';
+import GradientText from '../components/GradientText.astro';
+
+const services = [
+  {
+    title: 'RAG-as-a-Service for SMBs',
+    rating: 5,
+    problem: 'Companies want ChatGPT for their data but can\'t build it',
+    marketSignal: '$2B+ spent on failed AI POCs in 2024',
+    yourEdge: '3-week implementation vs 6-month enterprise cycles',
+    pricing: '$5-15K/month',
+    icon: '📚',
+    features: [
+      'ChatGPT for your business data',
+      'Deploy in your cloud (full data sovereignty)',
+      '100% open-source (no OpenAI dependency)',
+      'Live in 3 weeks, not 6 months',
+    ],
+    useCase: 'Ideal for: Knowledge-intensive businesses, customer support, internal documentation',
+  },
+  {
+    title: 'AI Customer Support Automation',
+    rating: 5,
+    problem: 'Support costs eating 15-30% of revenue',
+    marketSignal: 'Zendesk worth $14B, Intercom $1.3B',
+    yourEdge: 'Open-source alternative to $3K/month tools',
+    pricing: '$2-5K/month',
+    icon: '💬',
+    features: [
+      'Automate 70%+ of customer queries',
+      'NLP-powered chatbots & virtual assistants',
+      '24/7 instant responses',
+      'Seamless handoff to human agents',
+    ],
+    useCase: 'Ideal for: SaaS companies, E-commerce, B2C services with high support volume',
+  },
+  {
+    title: 'Document Intelligence Platform',
+    rating: 5,
+    problem: '60% of business data is trapped in PDFs/documents',
+    marketSignal: 'DocuSign acquired for $15B',
+    yourEdge: 'RAG + OCR + automation in one solution',
+    pricing: '$3-8K/month',
+    icon: '📄',
+    features: [
+      'Automated document processing',
+      'Intelligent data extraction from PDFs',
+      'Contract analysis & insights',
+      'Searchable knowledge base',
+    ],
+    useCase: 'Ideal for: Legal, Finance, Healthcare, Insurance - document-heavy industries',
+  },
+  {
+    title: 'AI Sales Assistant for B2B',
+    rating: 4,
+    problem: 'SDRs cost $60K/year and have 20% success rate',
+    marketSignal: 'Clay.com at $500M valuation',
+    yourEdge: 'Custom AI SDR in 3 weeks',
+    pricing: '$3-6K/month',
+    icon: '📈',
+    features: [
+      'Automated lead qualification',
+      'Personalized outreach at scale',
+      'Meeting scheduling & follow-ups',
+      'CRM integration (Salesforce, HubSpot)',
+    ],
+    useCase: 'Ideal for: B2B SaaS, Professional services, Enterprise sales teams',
+  },
+  {
+    title: 'Healthcare Documentation Automation',
+    rating: 4,
+    problem: 'Doctors spend 2 hours on paperwork for every patient hour',
+    marketSignal: 'Nuance sold to Microsoft for $19B',
+    yourEdge: 'HIPAA-compliant open-source solution',
+    pricing: '$5-20K/month per practice',
+    icon: '🏥',
+    features: [
+      'Automated clinical note generation',
+      'Medical coding assistance',
+      'HIPAA-compliant deployment',
+      'EHR system integration',
+    ],
+    useCase: 'Ideal for: Medical practices, Hospitals, Telemedicine platforms',
+  },
+  {
+    title: 'E-commerce Personalization Engine',
+    rating: 4,
+    problem: 'Generic product recommendations = 70% cart abandonment',
+    marketSignal: 'Algolia worth $2.25B',
+    yourEdge: 'LLM-powered recommendations',
+    pricing: '$1-5K/month',
+    icon: '🛒',
+    features: [
+      'AI-powered product recommendations',
+      'Dynamic pricing optimization',
+      'Personalized shopping experiences',
+      'Inventory demand forecasting',
+    ],
+    useCase: 'Ideal for: E-commerce retailers, D2C brands, Marketplaces',
+  },
+  {
+    title: 'Legal Contract Analysis Tool',
+    rating: 3,
+    problem: 'Contract review takes 4-6 hours per document',
+    marketSignal: 'Kira Systems acquired for $65M',
+    yourEdge: 'Fine-tuned Llama for legal text',
+    pricing: '$2-10K/month',
+    icon: '⚖️',
+    features: [
+      'Automated contract review',
+      'Risk identification & flagging',
+      'Clause extraction & comparison',
+      'Legal due diligence acceleration',
+    ],
+    useCase: 'Ideal for: Law firms, Corporate legal teams, M&A advisors',
+  },
+  {
+    title: 'AI Content Localization Service',
+    rating: 3,
+    problem: 'Translation loses context and cultural nuance',
+    marketSignal: 'Smartling raised $160M',
+    yourEdge: 'Context-aware translation with cultural adaptation',
+    pricing: '$1-3K/month',
+    icon: '🌍',
+    features: [
+      'Context-aware translation',
+      'Cultural nuance preservation',
+      'Multi-language content at scale',
+      'SEO-optimized localization',
+    ],
+    useCase: 'Ideal for: Global SaaS, Content publishers, International e-commerce',
+  },
+  {
+    title: 'Retail Inventory Optimization',
+    rating: 3,
+    problem: '30% of inventory becomes deadstock',
+    marketSignal: '$1.75T in lost retail revenue annually',
+    yourEdge: 'Demand prediction + automated ordering',
+    pricing: '$2-8K/month',
+    icon: '📦',
+    features: [
+      'AI-powered demand forecasting',
+      'Automated inventory management',
+      'Supply chain optimization',
+      'Prevent stockouts & overstock',
+    ],
+    useCase: 'Ideal for: Retailers, Wholesalers, Distribution centers',
+  },
+  {
+    title: 'Telecom Churn Prediction System',
+    rating: 3,
+    problem: '27% annual churn rate costs billions',
+    marketSignal: 'Each saved customer worth $3K+',
+    yourEdge: 'Real-time intervention triggers',
+    pricing: '$10-50K/month (enterprise)',
+    icon: '📱',
+    features: [
+      'Predictive churn modeling',
+      'Real-time intervention triggers',
+      'Customer lifetime value analysis',
+      'Retention campaign automation',
+    ],
+    useCase: 'Ideal for: Telecom providers, SaaS platforms, Subscription businesses',
+  },
+  {
+    title: 'AI Code Documentation Generator',
+    rating: 2,
+    problem: '70% of code lacks proper documentation',
+    marketSignal: 'GitHub Copilot at 1M+ users',
+    yourEdge: 'Works with legacy codebases',
+    pricing: '$50-200/developer/month',
+    icon: '💻',
+    features: [
+      'Automated code documentation',
+      'Legacy codebase analysis',
+      'API documentation generation',
+      'Code quality improvements',
+    ],
+    useCase: 'Ideal for: Software teams, DevOps, Engineering organizations',
+  },
+  {
+    title: 'Meeting Intelligence Platform',
+    rating: 2,
+    problem: '73% of meeting time is wasted',
+    marketSignal: 'Gong.io valued at $7.25B',
+    yourEdge: 'Open-source, on-premise option',
+    pricing: '$20-50/user/month',
+    icon: '🎤',
+    features: [
+      'Automated meeting transcription',
+      'Action item extraction',
+      'Meeting insights & analytics',
+      'Integration with Zoom, Teams, Meet',
+    ],
+    useCase: 'Ideal for: Sales teams, Remote organizations, Consulting firms',
+  },
+];
+
+const processSteps = [
+  {
+    week: 'Week 1',
+    title: 'Discovery & Design',
+    description: 'We assess your requirements, identify the perfect AI solution from our 12 offerings, and architect the implementation.',
+    icon: '🎯',
+    tasks: ['Requirements gathering', 'Technology selection', 'Architecture design', 'Project roadmap'],
+  },
+  {
+    week: 'Week 2',
+    title: 'Build & Integrate',
+    description: 'Our team develops your AI solution using proven open-source models and integrates it with your existing systems.',
+    icon: '⚙️',
+    tasks: ['AI model development', 'System integration', 'Testing & refinement', 'Performance optimization'],
+  },
+  {
+    week: 'Week 3',
+    title: 'Deploy & Train',
+    description: 'We deploy your solution to production, train your team, and ensure everything is running smoothly.',
+    icon: '🚀',
+    tasks: ['Production deployment', 'Team training', 'Documentation delivery', 'Go-live support'],
+  },
+];
+---
+
+<BaseLayout
+  title="AI Services - 12 Production-Ready Solutions | Thest AI"
+  description="From RAG systems to customer support automation. We deploy production-ready AI solutions in 3 weeks using open-source models."
+>
+  <!-- Hero Section -->
+  <Section class="pt-32 pb-16 bg-gradient-to-b from-primary-900 via-primary-800 to-primary-900">
+    <div class="text-center max-w-4xl mx-auto">
+      <div class="inline-block mb-6 px-4 py-2 bg-accent-500 bg-opacity-20 border border-accent-500 rounded-full">
+        <span class="text-accent-500 font-semibold text-sm">⚡ 12 Proven AI Solutions. 3-Week Delivery.</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold mb-6 leading-tight">
+        <GradientText>Production-Ready AI Solutions</GradientText>
+      </h1>
+
+      <p class="text-xl sm:text-2xl text-gray-300 mb-8">
+        We've identified the 12 most profitable AI use cases and productized them into 3-week sprints. Choose your solution, book your sprint, go live in 21 days.
+      </p>
+
+      <Button href="#services" size="lg">
+        Explore Solutions →
+      </Button>
+    </div>
+  </Section>
+
+  <!-- Services Grid -->
+  <Section id="services" class="bg-primary-900">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>12 High-ROI AI Solutions</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+        Ranked by market opportunity and proven to deliver results. All deployable in 3 weeks using open-source models.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 mb-12">
+      {services.map((service) => (
+        <Card variant="hover" class="h-full flex flex-col">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="text-5xl">{service.icon}</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <h3 class="text-2xl font-heading font-bold">{service.title}</h3>
+                <div class="flex gap-0.5">
+                  {Array.from({ length: service.rating }).map(() => (
+                    <span class="text-accent-500">⭐</span>
+                  ))}
+                </div>
+              </div>
+              <div class="inline-block px-3 py-1 bg-accent-500 bg-opacity-10 border border-accent-500 rounded-full text-sm font-semibold text-accent-500 mb-3">
+                {service.pricing}
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3 mb-4">
+            <div class="bg-primary-800 bg-opacity-50 rounded-lg p-3">
+              <p class="text-sm text-gray-400 mb-1"><strong class="text-red-400">Problem:</strong></p>
+              <p class="text-gray-300">{service.problem}</p>
+            </div>
+
+            <div class="bg-primary-800 bg-opacity-50 rounded-lg p-3">
+              <p class="text-sm text-gray-400 mb-1"><strong class="text-gray-300">Market Signal:</strong></p>
+              <p class="text-gray-300">{service.marketSignal}</p>
+            </div>
+
+            <div class="bg-accent-500 bg-opacity-10 border border-accent-500 rounded-lg p-3">
+              <p class="text-sm text-accent-500 mb-1"><strong>Your Edge with Thest AI:</strong></p>
+              <p class="text-white font-semibold">{service.yourEdge}</p>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <p class="text-sm font-semibold text-gray-300 mb-2">What You Get:</p>
+            <ul class="space-y-1.5">
+              {service.features.map((feature) => (
+                <li class="flex items-start text-sm text-gray-300">
+                  <span class="text-accent-500 mr-2">✓</span>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-auto pt-4 border-t border-primary-700">
+            <p class="text-xs text-gray-400 mb-3">{service.useCase}</p>
+            <Button href="/contact" variant="outline" class="w-full">
+              Book 3-Week Sprint →
+            </Button>
+          </div>
+        </Card>
+      ))}
+    </div>
+
+    <div class="text-center">
+      <Card variant="gradient" class="max-w-3xl mx-auto border-2 border-accent-500">
+        <div class="text-5xl mb-4">🤔</div>
+        <h3 class="text-2xl font-bold mb-3">Not Sure Which Solution Fits Your Business?</h3>
+        <p class="text-gray-300 mb-6">
+          Take our 2-minute AI Readiness Quiz to get a custom recommendation based on your industry, challenges, and goals.
+        </p>
+        <Button href="/ai-readiness-quiz" size="lg">
+          Take AI Readiness Quiz →
+        </Button>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Process Section -->
+  <Section class="bg-primary-800">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>Our 3-Week Sprint Process</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        A proven methodology that delivers production-ready AI solutions in exactly 21 days
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 mb-12">
+      {processSteps.map((step, index) => (
+        <Card variant="gradient" class="relative">
+          <div class="absolute -top-4 -left-4 w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
+            {index + 1}
+          </div>
+          <div class="text-5xl mb-4 text-center">{step.icon}</div>
+          <div class="text-accent-500 font-bold text-sm mb-2 text-center">{step.week}</div>
+          <h3 class="text-2xl font-semibold mb-3 text-center">{step.title}</h3>
+          <p class="text-gray-300 mb-4 text-center text-sm">{step.description}</p>
+          <ul class="space-y-2">
+            {step.tasks.map((task) => (
+              <li class="flex items-start text-sm text-gray-300">
+                <span class="text-accent-500 mr-2">✓</span>
+                <span>{task}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ))}
+    </div>
+
+    <Card variant="default" class="max-w-4xl mx-auto border border-accent-500">
+      <div class="grid md:grid-cols-3 gap-6 text-center">
+        <div>
+          <div class="text-4xl mb-2">⚡</div>
+          <div class="text-gray-400 text-sm mb-1">Start within</div>
+          <div class="text-3xl font-bold gradient-text">48 hours</div>
+          <div class="text-gray-400 text-xs">of payment</div>
+        </div>
+        <div class="md:border-l md:border-r border-primary-700">
+          <div class="text-4xl mb-2">💬</div>
+          <div class="text-gray-400 text-sm mb-1">Your team needed for</div>
+          <div class="text-3xl font-bold gradient-text">3 calls</div>
+          <div class="text-gray-400 text-xs">only</div>
+        </div>
+        <div>
+          <div class="text-4xl mb-2">🛡️</div>
+          <div class="text-gray-400 text-sm mb-1">Guarantee</div>
+          <div class="text-3xl font-bold gradient-text">100%</div>
+          <div class="text-gray-400 text-xs">money-back</div>
+        </div>
+      </div>
+    </Card>
+  </Section>
+
+  <!-- Why Open-Source Section -->
+  <Section class="bg-primary-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+          <GradientText>Why We Use Open-Source AI</GradientText>
+        </h2>
+        <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+          100% open-source models mean no vendor lock-in, predictable costs, and complete data control
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <Card variant="default" class="border-2 border-red-900 bg-red-950 bg-opacity-20">
+          <div class="text-3xl mb-4">❌</div>
+          <h3 class="text-2xl font-bold mb-4 text-red-400">Closed-Source APIs (OpenAI, etc.)</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span>$10K-50K/month in unpredictable costs</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span>Your data leaves your infrastructure</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span>Vendor lock-in and price increases</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span>Limited customization options</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-red-500 mr-2">•</span>
+              <span>Can't deploy in your cloud</span>
+            </li>
+          </ul>
+        </Card>
+
+        <Card variant="gradient" class="border-2 border-accent-500">
+          <div class="text-3xl mb-4">✅</div>
+          <h3 class="text-2xl font-bold mb-4">Open-Source Models (Llama, Mistral)</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span>$500-2K/month predictable infrastructure</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span>Full data sovereignty in your cloud</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span>You own everything, no vendor lock-in</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span>Fully customizable and fine-tunable</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-accent-500 mr-2">•</span>
+              <span>Deploy anywhere (AWS, GCP, Azure, on-prem)</span>
+            </li>
+          </ul>
+        </Card>
+      </div>
+
+      <div class="text-center mt-12">
+        <div class="inline-block bg-primary-800 border border-accent-500 rounded-lg p-6">
+          <div class="text-4xl font-bold gradient-text mb-2">$48,000/year</div>
+          <div class="text-gray-300">Average savings with open-source vs OpenAI API</div>
+          <div class="text-sm text-gray-400 mt-2">Based on typical mid-market usage</div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Industries We Serve -->
+  <Section class="bg-primary-800">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-4">
+        <GradientText>Industries We Serve</GradientText>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        Our AI solutions are proven across 15+ industries
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-5xl mx-auto">
+      {['FinTech', 'Healthcare', 'E-commerce', 'Legal', 'SaaS', 'Manufacturing', 'Retail', 'Real Estate', 'Education', 'Professional Services'].map((industry) => (
+        <div class="bg-primary-900 border border-primary-700 rounded-lg p-4 text-center hover:border-accent-500 transition-colors">
+          <p class="font-semibold text-gray-300">{industry}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- CTA Section -->
+  <Section class="bg-gradient-to-r from-primary-400 via-accent-500 to-primary-400 text-center">
+    <h2 class="text-4xl sm:text-5xl font-heading font-bold mb-6">
+      Ready to Deploy AI in 3 Weeks?
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto">
+      Choose your solution, book your sprint, and go live in 21 days. Or take our quiz for a custom recommendation.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <Button href="/contact" variant="secondary" size="lg" class="bg-white text-primary-800 hover:bg-gray-100 text-lg px-8">
+        Book Your Sprint →
+      </Button>
+      <Button href="/ai-readiness-quiz" variant="outline" size="lg" class="border-2 border-white text-white hover:bg-white hover:text-primary-800 text-lg px-8">
+        Take Readiness Quiz
+      </Button>
+    </div>
+    <p class="text-sm mt-6 opacity-90">
+      ⚡ Start within 48 hours • 💯 Working solution or full refund • 🔓 100% open-source
+    </p>
+  </Section>
+</BaseLayout>
